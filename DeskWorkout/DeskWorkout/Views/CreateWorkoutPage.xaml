@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:DeskWorkout.ViewModels"
+             xmlns:models="clr-namespace:DeskWorkout.Models"
+             x:Class="DeskWorkout.Views.CreateWorkoutPage"
+             x:DataType="vm:CreateWorkoutViewModel"
+             Title="Create Workout">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20">
+            <Label Text="New Workout"
+                   FontSize="28"
+                   FontAttributes="Bold" />
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Name" FontSize="14" />
+                <Entry Text="{Binding Name}"
+                       Placeholder="e.g. Morning Stretch"
+                       MaxLength="100" />
+            </VerticalStackLayout>
+
+            <Label Text="Select Exercises" FontSize="14" />
+
+            <CollectionView ItemsSource="{Binding Exercises}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:SelectableExercise">
+                        <HorizontalStackLayout Spacing="10" Padding="0,5">
+                            <CheckBox IsChecked="{Binding IsSelected}" />
+                            <Label Text="{Binding Name}"
+                                   VerticalOptions="Center"
+                                   FontSize="16" />
+                        </HorizontalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="Save"
+                    Command="{Binding SaveCommand}"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+
+            <Label Text="{Binding StatusMessage}"
+                   TextColor="Red"
+                   HorizontalOptions="Center"
+                   IsVisible="{Binding StatusMessage, Converter={StaticResource StringToBoolConverter}}" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

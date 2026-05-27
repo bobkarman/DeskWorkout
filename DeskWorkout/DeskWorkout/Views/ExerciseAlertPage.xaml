@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:DeskWorkout.ViewModels"
+             x:Class="DeskWorkout.Views.ExerciseAlertPage"
+             x:DataType="vm:ExerciseAlertViewModel"
+             Title="Time to Move!"
+             Shell.PresentationMode="ModalAnimated">
+
+    <VerticalStackLayout Padding="30" Spacing="25" VerticalOptions="Center">
+        <Label Text="Time to Move!"
+               FontSize="28"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Frame Padding="20" CornerRadius="10" BackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource OffBlack}}">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="{Binding ExerciseName}"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center" />
+
+                <Label Text="{Binding ExerciseDescription}"
+                       FontSize="16"
+                       HorizontalOptions="Center"
+                       TextColor="{StaticResource Gray400}" />
+
+                <Label Text="{Binding Reps, StringFormat='Reps: {0}'}"
+                       FontSize="20"
+                       HorizontalOptions="Center"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Primary}" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <Button Text="Done!"
+                Command="{Binding MarkDoneCommand}"
+                IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}"
+                BackgroundColor="{StaticResource Primary}" />
+
+        <Button Text="Skip"
+                Command="{Binding SkipCommand}"
+                IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}"
+                BackgroundColor="{StaticResource Gray600}" />
+
+        <ActivityIndicator IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}"
+                           HorizontalOptions="Center" />
+    </VerticalStackLayout>
+</ContentPage>

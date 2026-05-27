@@ -1,0 +1,29 @@
+## .NET
+bin/
+obj/
+*.user
+*.userosscache
+*.suo
+*.cache
+*.log
+
+## Visual Studio
+.vs/
+*.rsuser
+launchSettings.json
+
+## MAUI
+*.apk
+*.aab
+*.ipa
+*.app
+
+## OS
+Thumbs.db
+.DS_Store
+
+## Secrets
+appsettings.Development.json
+
+## Windows reserved name artifact
+nul

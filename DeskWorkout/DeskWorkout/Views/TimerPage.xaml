@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:DeskWorkout.ViewModels"
+             xmlns:models="clr-namespace:DeskWorkout.Models"
+             x:Class="DeskWorkout.Views.TimerPage"
+             x:DataType="vm:TimerViewModel"
+             Title="Timer">
+
+    <VerticalStackLayout Padding="30" Spacing="30" VerticalOptions="Center">
+        <Picker Title="Select Workout"
+                ItemsSource="{Binding Workouts}"
+                ItemDisplayBinding="{Binding Name, x:DataType=models:Workout}"
+                SelectedItem="{Binding SelectedWorkout}" />
+
+        <Label Text="Time Until Next Exercise"
+               FontSize="18"
+               HorizontalOptions="Center"
+               TextColor="{StaticResource Gray400}" />
+
+        <Label Text="{Binding TimeDisplay}"
+               FontSize="72"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <ProgressBar Progress="{Binding Progress}"
+                     ProgressColor="{StaticResource Primary}"
+                     HeightRequest="8" />
+
+        <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
+            <Button Text="{Binding StartPauseText}"
+                    Command="{Binding StartPauseCommand}"
+                    WidthRequest="120" />
+
+            <Button Text="Reset"
+                    Command="{Binding ResetCommand}"
+                    BackgroundColor="{StaticResource Gray600}"
+                    WidthRequest="120" />
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
+</ContentPage>

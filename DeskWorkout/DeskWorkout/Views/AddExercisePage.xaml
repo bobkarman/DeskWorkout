@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:DeskWorkout.ViewModels"
+             x:Class="DeskWorkout.Views.AddExercisePage"
+             x:DataType="vm:AddExerciseViewModel"
+             Title="Add Exercise">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20">
+            <Label Text="New Exercise"
+                   FontSize="28"
+                   FontAttributes="Bold" />
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Name" FontSize="14" />
+                <Entry Text="{Binding Name}"
+                       Placeholder="e.g. Lunges"
+                       MaxLength="100" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Description" FontSize="14" />
+                <Editor Text="{Binding Description}"
+                        Placeholder="Describe the exercise"
+                        MaxLength="500"
+                        HeightRequest="100"
+                        AutoSize="TextChanges" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Category" FontSize="14" />
+                <Entry Text="{Binding Category}"
+                       Placeholder="e.g. Upper Body, Lower Body, Stretching"
+                       MaxLength="50" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="{Binding DefaultReps, StringFormat='Default Reps: {0}'}"
+                       FontSize="14" />
+                <Slider Minimum="1"
+                        Maximum="100"
+                        Value="{Binding DefaultReps}" />
+            </VerticalStackLayout>
+
+            <Button Text="Save"
+                    Command="{Binding SaveCommand}"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+
+            <Label Text="{Binding StatusMessage}"
+                   TextColor="Red"
+                   HorizontalOptions="Center"
+                   IsVisible="{Binding StatusMessage, Converter={StaticResource StringToBoolConverter}}" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
